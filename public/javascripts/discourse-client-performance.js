@@ -177,7 +177,9 @@ class DiscourseClientPerformance {
     const body = new FormData();
     body.append("data", JSON.stringify(data));
 
-    navigator.sendBeacon("/client-performance/report.json", body);
+    const basePath =
+      document.querySelector("meta[name=discourse-base-uri]")?.content || "";
+    navigator.sendBeacon(`${basePath}/client-performance/report.json`, body);
   }
 
   getAssetStatsByDomain() {
